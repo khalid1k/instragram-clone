@@ -1,10 +1,11 @@
-import { FlatList, Text, TouchableOpacity, View } from 'react-native';
+import { FlatList, Text, TouchableOpacity, View , ListHeaderComponent} from 'react-native';
 import Title from './components/title/title';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
 import UserStory from './components/userStory/userStory';
 import { globalStyle } from './assets/styles/globalStyle';
 import { useEffect, useState } from 'react';
+import UserPosts from './components/userPosts/userPosts';
 
 const userStories = [
   {
@@ -96,6 +97,8 @@ const userPosts = [
     likes: 2202,
     comments: 23,
     bookmarks: 9,
+    image: require("./assets/images/default_post.png"),
+    profileImage: require("./assets/images/default_profile.png"),
     id: 1,
   },
   {
@@ -105,6 +108,8 @@ const userPosts = [
     likes: 2290,
     comments: 29,
     bookmarks: 89,
+    image: require("./assets/images/default_post.png"),
+    profileImage: require("./assets/images/default_profile.png"),
     id: 2,
   },
   {
@@ -114,6 +119,8 @@ const userPosts = [
     likes: 7890,
     comments: 908,
     bookmarks: 89,
+    image: require("./assets/images/default_post.png"),
+    profileImage: require("./assets/images/default_profile.png"),
     id: 3,
   },
   {
@@ -123,6 +130,8 @@ const userPosts = [
     likes: 24552,
     comments: 6789,
     bookmarks: 890,
+    image: require("./assets/images/default_post.png"),
+    profileImage: require("./assets/images/default_profile.png"),
     id: 4,
   },
   {
@@ -132,6 +141,8 @@ const userPosts = [
     likes: 222,
     comments: 6,
     bookmarks: 2,
+    image: require("./assets/images/default_post.png"),
+    profileImage: require("./assets/images/default_profile.png"),
     id: 5,
   },
 ]
@@ -165,7 +176,11 @@ function App() {
   }, [])
   return (
     <View>
-      <View style = {globalStyle.header}>
+      <View style={globalStyle.userPostsContainer}>
+        <FlatList
+          showsVerticalScrollIndicator={false}
+          ListHeaderComponent={<>
+          <View style = {globalStyle.header}>
           <Title title = 'Let’s Explore '/>
         <TouchableOpacity style = {globalStyle.messageIcon}>
         <FontAwesomeIcon icon={faEnvelope} color='#898DAE' size={20} />
@@ -196,10 +211,17 @@ function App() {
            
            />
       </View>
-      <View>
-        <FlatList
+          </>}
           data={userPosts}
-          renderItem={({item}) => {}}
+          renderItem={({item}) => <UserPosts firstName={item.firstName}
+            lastName={item.lastName}
+            bookmarks={item.bookmarks}
+            image={item.image}
+            likes={item.likes}
+            comments={item.comments}
+            location={item.location}
+            profileImage={item.profileImage}
+          />}
           keyExtractor={(item) => item.id}
         />
       </View>
